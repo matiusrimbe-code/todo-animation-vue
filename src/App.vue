@@ -1,62 +1,59 @@
 <script setup>
-import { ref } from 'vue';
+import { RouterView, RouterLink } from 'vue-router';
 
-
-const showHeader = ref(false)
 </script>
 
 <template>
-  <div class="container">
-    <Transition name="fade">
-      <h1 v-if="showHeader">Hello World!</h1>
-      <h1 v-else="showHeader">Goodbye!</h1>
+  <header class="container">
+    <nav class="nav">
+      <RouterLink class="btn-link" to="/">Home</RouterLink>
+      <RouterLink class="btn-link" to="/about">About</RouterLink>
+    </nav>
+  </header>
+  <main>
+    <Transition name="router">
+      <RouterView />
     </Transition>
-    <button class="btn-show" @click="showHeader = !showHeader">Show Header</button>
-  </div>
+  </main>
 
 </template>
 
 <style scoped>
 .container {
-  position: relative;
+  max-width: 300px;
+  margin: 20px auto;
 }
 
-h1 {
-  position: absolute;
-  left: 0;
-  top: 0;
+.nav {
+  display: flex;
+  gap: 10px;
+
 }
 
-.btn-show {
+.btn-link {
   padding: 10px 20px;
   border-radius: 10px;
-  cursor: pointer;
-  border: none;
-  margin-top: 70px;
+  background-color: #6e6e6e;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
 }
 
-.fade-enter-from {
+.btn-link:hover {
+  background-color: gray;
+}
+
+.router-enter-from {
   opacity: 0;
+  transform: translateX(-30px);
 }
 
-.fade-enter-to {
+.router-enter-to {
   opacity: 1;
+  transform: translateX(0);
 }
 
-.fade-enter-active {
-  transition: all 1s ease;
-}
-
-
-.fade-leave-from {
-  opacity: 1;
-}
-
-.fade-leave-to {
-  opacity: 0;
-}
-
-.fade-leave-active {
+.router-enter-active {
   transition: all 1s ease;
 }
 </style>
