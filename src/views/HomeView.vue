@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import gsap from 'gsap';
 
 const tasks = ref(['Learn HTML', 'Learn CSS', 'Learn Javascript'])
 
@@ -16,7 +17,19 @@ function removeTask(task) {
     tasks.value = tasks.value.filter((t) => t !== task)
 }
 
+function beforeEnter(el) {
+    el.style.opacity = 0;
+    el.style.transform = 'translateX(-30px)';
+}
 
+function enter(el) {
+    gsap.to(el, {
+        opacity: 1,
+        x: 0,
+        duration: 0.5,
+        delay: el.dataset.index * 0.3,
+    });
+}
 
 </script>
 
@@ -24,8 +37,9 @@ function removeTask(task) {
     <div class="container">
         <h1 class="title">Task List</h1>
         <input class="input-text" type="text" autofocus=true v-model="newTask" @keyup.enter="addTask()">
-        <TransitionGroup name="list">
-            <div class="card-list" v-for="task in tasks" :key="task" @click="removeTask(task)">{{ task }}</div>
+        <TransitionGroup name="list" appear @before-enter="beforeEnter" @enter="enter">
+            <div class="card-list" v-for="(task, index) in tasks" :key="task" :data-index="index"
+                @click="removeTask(task)">{{ task }}</div>
         </TransitionGroup>
     </div>
 </template>
@@ -59,7 +73,7 @@ function removeTask(task) {
     background-color: #dbd9d9;
 }
 
-.list-enter-from {
+/* .list-enter-from {
     opacity: 0;
     transform: scale(0.6);
 }
@@ -72,7 +86,7 @@ function removeTask(task) {
 
 .list-enter-active {
     transition: all 1s ease;
-}
+} */
 
 .list-move {
     transition: all 1s ease;
